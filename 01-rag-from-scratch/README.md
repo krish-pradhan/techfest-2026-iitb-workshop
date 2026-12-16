@@ -50,9 +50,12 @@ Only RAG can.
 
 ## How this workshop works
 
+> 🧰 **First time here?** Do **[Step 0: Setup](../SETUP.md)** first: install Python and git, download the code, and check it runs (~10 min).
+
+Then, from the `techfest-2026-iitb-workshop` folder:
+
 ```bash
-git clone https://github.com/vinayakgavariya/techfest-2026-iitb-workshop.git
-cd techfest-2026-iitb-workshop/01-rag-from-scratch
+cd 01-rag-from-scratch
 python3 rag.py 1
 ```
 

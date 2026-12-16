@@ -51,8 +51,12 @@ That list *is* the agent's memory. Everything you build today manages it.
 
 ## How this workshop works
 
+> 🧰 **First time here?** Do **[Step 0: Setup](../SETUP.md)** first: install Python and git, download the code, and check it runs (~10 min).
+
+Then, from the `techfest-2026-iitb-workshop` folder:
+
 ```bash
-cd techfest-2026-iitb-workshop/03-first-agent-from-scratch
+cd 03-first-agent-from-scratch
 python3 agent.py 1
 ```
 

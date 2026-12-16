@@ -68,9 +68,12 @@ Every message has `"jsonrpc": "2.0"`. There are three kinds:
 
 ## How this workshop works
 
+> 🧰 **First time here?** Do **[Step 0: Setup](../SETUP.md)** first: install Python and git, download the code, and check it runs (~10 min).
+
+Then, from the `techfest-2026-iitb-workshop` folder:
+
 ```bash
-git clone https://github.com/vinayakgavariya/techfest-2026-iitb-workshop.git
-cd techfest-2026-iitb-workshop/02-mcp-from-scratch
+cd 02-mcp-from-scratch
 ```
 
 Open **[`server.py`](server.py)**. The plumbing is written; the protocol

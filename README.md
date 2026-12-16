@@ -30,6 +30,7 @@ The parts build on each other. Part 3 brings Part 1 and Part 2 together:
 
 ## 🧑‍💻 How each part works
 
+0. Do **[Step 0: Setup](SETUP.md)** once.
 1. Open the part's **README**: one concept per step, with diagrams.
 2. Open the **starter file** (`rag.py`, `server.py` / `client.py`, `agent.py`). It runs from the start; the important parts are `# TODO`.
 3. Fill in a step's TODOs, run `python3 <file> <step>`, and compare with the expected output in the guide.
@@ -39,15 +40,22 @@ The parts build on each other. Part 3 brings Part 1 and Part 2 together:
 ## ✅ Prerequisites
 
 - **Python 3.8+** (check with `python3 --version`)
+- **git** to download the code (check with `git --version`), or use GitHub's **Download ZIP**
 - A code editor (VS Code, PyCharm, vim, anything)
 - A terminal
 - *Optional:* an LLM API key (e.g. [Sarvam AI](https://indus.sarvam.ai/key-management)) **or** [Ollama](https://ollama.com) running locally. Every part also has an **offline mode**, so a bad WiFi day won't stop you.
 - *Optional:* Claude Desktop, Claude Code, Cursor or VS Code for the last step of Part 2.
 
-That's it. **Nothing to `pip install`.** (The one exception is the optional
+[SETUP.md](SETUP.md) shows how to install each of these. That's it. **Nothing to `pip install`.** (The one exception is the optional
 PDF step at the end of Part 1, which uses `pip install pypdf`.)
 
 ## 🚀 Get started
+
+**New to this? Start with [🧰 Step 0: Setup](SETUP.md).** It walks you through
+installing Python and git, downloading this repo, and checking that it runs, on
+macOS, Windows and Linux (~10 min, best done before the workshop).
+
+Already have Python 3.8+ and git? Then it's just:
 
 ```bash
 git clone https://github.com/vinayakgavariya/techfest-2026-iitb-workshop.git
@@ -61,6 +69,7 @@ Then follow **[Part 1: RAG from Scratch →](01-rag-from-scratch)**
 
 ```
 techfest-2026-iitb-workshop/
+├── SETUP.md               ← 🧰 start here: install, clone, check it runs
 ├── 01-rag-from-scratch/
 │   ├── README.md          ← the step-by-step guide
 │   ├── rag.py             ← ✏️ your starter file (fill in the TODOs)
@@ -75,7 +84,7 @@ techfest-2026-iitb-workshop/
 │   ├── README.md
 │   ├── agent.py           ← ✏️ your agent
 │   └── checkpoints/       ← step1_chat … step5_rag_tool
-└── handouts/              ← all three guides as printable PDFs
+└── handouts/              ← setup + all three guides as printable PDFs
 ```
 
 > 🖨️ **Prefer paper or a tablet?** Grab the PDF versions of the guides from [`handouts/`](handouts).
