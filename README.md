@@ -80,19 +80,6 @@ techfest-2026-iitb-workshop/
 
 > 🖨️ **Prefer paper or a tablet?** Grab the PDF versions of the guides from [`handouts/`](handouts).
 
-## ⏱️ Suggested agenda (~2 hours)
-
-| Time | Segment |
-|---|---|
-| 0:00 – 0:05 | Intro: why build from scratch? |
-| 0:05 – 0:40 | **Part 1: RAG** (ingest → embed → retrieve → augment → generate) |
-| 0:40 – 1:15 | **Part 2: MCP** (dispatch → handshake → tools → client → real AI app) |
-| 1:15 – 1:25 | Break ☕ |
-| 1:25 – 2:00 | **Part 3: Agent** (memory → tools → agent loop → MCP tools → RAG tool) |
-
-Short on time? Each part also works on its own. Part 3 only needs the
-checkpoint files from Parts 1 and 2, which are already in the repo.
-
 ## 🙋 About the instructor
 
 **Vinayak Gavariya**: [GitHub @vinayakgavariya](https://github.com/vinayakgavariya)
