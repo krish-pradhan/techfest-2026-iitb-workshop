@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""
+MCP server from scratch - TechFest 2026, IIT Bombay
+Author: Vinayak Gavariya (https://github.com/vinayakgavariya)
+
+Speaks the Model Context Protocol (MCP) over stdio using JSON-RPC 2.0.
+No pip installs. Pure Python standard library.
+Fill in the TODOs step by step (see README.md). Stuck? Every step's
+finished file is in checkpoints/.
+
+GOLDEN RULE: stdout is ONLY for protocol messages. Every log goes to stderr.
+"""
+import datetime
+import json
+import os
+import sys
+
+
+def log(*args):
+    """Print to stderr so we never corrupt the protocol on stdout."""
+    print("[server]", *args, file=sys.stderr, flush=True)
+
+
+def send(message):
+    """Write one JSON-RPC message as a single line on stdout."""
+    sys.stdout.write(json.dumps(message) + "\n")
+    sys.stdout.flush()
+
+
+class JsonRpcError(Exception):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+
+
+# method name -> python function, filled in by the @method decorator
+HANDLERS = {}
+
+
+def method(name):
+    def register(function):
+        HANDLERS[name] = function
+        return function
+    return register
+
+
+# ---------------------------------------------------------------
+# STEP 1: The simplest possible method - ping
+# ---------------------------------------------------------------
+@method("ping")
+def handle_ping(params):
+    return {}
+
+
+# ---------------------------------------------------------------
+# STEP 2: The handshake - initialize
+# ---------------------------------------------------------------
+SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+
+
+@method("initialize")
+def handle_initialize(params):
+    client = params.get("clientInfo", {})
+    log(f"client connected: {client.get('name')} {client.get('version')}")
+    requested = params.get("protocolVersion")
+    # Agree on the client's version if we support it, otherwise offer our latest.
+    version = requested if requested in SUPPORTED_VERSIONS else SUPPORTED_VERSIONS[0]
+    return {
+        "protocolVersion": version,
+        "capabilities": {"tools": {}},  # "I can offer tools"
+        "serverInfo": {"name": "techfest-mcp", "version": "1.0.0"},
+        "instructions": "A demo server with a calculator, a clock and a notebook.",
+    }
+
+
+# ---------------------------------------------------------------
+# STEP 3: Describe our tools - tools/list
+# ---------------------------------------------------------------
+NOTES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "notes.json")
+
+# tool name -> {"function": python function, "definition": what the LLM sees}
+TOOLS = {}
+
+
+def tool(name, description, properties, required=()):
+    def register(function):
+        # TODO 3a: store this tool in TOOLS[name] as a dict with two keys:
+        #   "function":   the python function
+        #   "definition": {"name": ..., "description": ...,
+        #                  "inputSchema": {"type": "object", "properties": properties,
+        #                                  "required": list(required)}}
+        return function
+    return register
+
+
+@tool("add", "Add two numbers.",
+      {"a": {"type": "number"}, "b": {"type": "number"}}, ["a", "b"])
+def add(a, b):
+    return a + b
+
+
+@tool("get_time", "Get the current date and time on this computer.", {})
+def get_time():
+    return datetime.datetime.now().strftime("%A, %d %B %Y, %I:%M %p")
+
+
+@tool("count_words", "Count the words and characters in a piece of text.",
+      {"text": {"type": "string"}}, ["text"])
+def count_words(text):
+    return f"{len(text.split())} words, {len(text)} characters"
+
+
+def load_notes():
+    if not os.path.exists(NOTES_FILE):
+        return {}
+    with open(NOTES_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+@tool("save_note", "Save a note under a title. Replaces any note with the same title.",
+      {"title": {"type": "string"}, "content": {"type": "string"}}, ["title", "content"])
+def save_note(title, content):
+    notes = load_notes()
+    notes[title] = content
+    with open(NOTES_FILE, "w", encoding="utf-8") as f:
+        json.dump(notes, f, indent=2)
+    return f"Saved note '{title}'."
+
+
+@tool("list_notes", "List the titles of all saved notes.", {})
+def list_notes():
+    titles = list(load_notes())
+    return "\n".join(titles) if titles else "No notes yet."
+
+
+@tool("read_note", "Read a saved note by its title.",
+      {"title": {"type": "string"}}, ["title"])
+def read_note(title):
+    notes = load_notes()
+    if title not in notes:
+        raise ValueError(f"No note called '{title}'. Try list_notes first.")
+    return notes[title]
+
+
+@method("tools/list")
+def handle_tools_list(params):
+    # TODO 3b: return {"tools": [...]} with the "definition" of every tool in TOOLS
+    raise NotImplementedError("TODO: write handle_tools_list() in step 3")
+
+
+# ---------------------------------------------------------------
+# STEP 4: Actually run a tool - tools/call
+# ---------------------------------------------------------------
+@method("tools/call")
+def handle_tools_call(params):
+    name = params.get("name")
+    arguments = params.get("arguments") or {}
+    # TODO 4a: if name is not in TOOLS, raise JsonRpcError(-32602, f"Unknown tool: {name}")
+    # TODO 4b: call TOOLS[name]["function"](**arguments) and return
+    #            {"content": [{"type": "text", "text": str(result)}], "isError": False}
+    # TODO 4c: if the tool raises an exception, DON'T crash - return the same shape with
+    #            "text": f"Error: {error}" and "isError": True  (so the LLM can read it)
+    raise NotImplementedError("TODO: write handle_tools_call() in step 4")
+
+
+# ---------------------------------------------------------------
+# The main loop: read a line, handle it, write a line. Forever.
+# ---------------------------------------------------------------
+def handle_message(message):
+    method_name = message.get("method")
+    message_id = message.get("id")
+
+    if message_id is None:
+        # No id = a notification (e.g. "notifications/initialized"). Never reply.
+        log(f"notification: {method_name}")
+        return
+
+    handler = HANDLERS.get(method_name)
+    if handler is None:
+        send({"jsonrpc": "2.0", "id": message_id,
+              "error": {"code": -32601, "message": f"Method not found: {method_name}"}})
+        return
+
+    try:
+        result = handler(message.get("params") or {})
+        send({"jsonrpc": "2.0", "id": message_id, "result": result})
+    except JsonRpcError as error:
+        send({"jsonrpc": "2.0", "id": message_id,
+              "error": {"code": error.code, "message": error.message}})
+    except Exception as error:
+        log(f"crashed while handling {method_name}: {error!r}")
+        send({"jsonrpc": "2.0", "id": message_id,
+              "error": {"code": -32603, "message": f"Internal error: {error}"}})
+
+
+def main():
+    log(f"started with methods: {', '.join(HANDLERS)}")
+    for line in sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            message = json.loads(line)
+        except json.JSONDecodeError:
+            send({"jsonrpc": "2.0", "id": None,
+                  "error": {"code": -32700, "message": "Parse error"}})
+            continue
+        handle_message(message)
+
+
+if __name__ == "__main__":
+    main()

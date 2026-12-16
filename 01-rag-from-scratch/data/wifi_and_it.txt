@@ -1,0 +1,9 @@
+Pixel Chai Labs - WiFi and IT Support
+
+The office WiFi network is called PixelChai-5G. The WiFi password is changed every Monday at 9 AM and is posted on the #office-announcements Slack channel. Guests must use the separate PixelChai-Guest network, which expires after 8 hours.
+
+Every new joiner receives a laptop on their first day. Engineers get a 16 inch laptop with 32 GB RAM. Everyone else gets a 14 inch laptop with 16 GB RAM. Laptops must be returned on the last working day.
+
+For any IT issue, raise a ticket by emailing helpdesk@pixelchai.example or by visiting the IT desk on the 3rd floor, next to the game room. The IT desk is open from 10 AM to 7 PM, Monday to Friday. Critical issues such as a lost laptop must be reported within 2 hours.
+
+All employees must enable two-factor authentication on their work accounts within their first week.

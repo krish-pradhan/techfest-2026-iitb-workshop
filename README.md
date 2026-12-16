@@ -1,0 +1,104 @@
+# TechFest 2026 · IIT Bombay · AI Engineering Workshop 🛠️
+
+**Build RAG, MCP and your first AI agent from scratch, with zero dependencies.**
+
+A hands-on workshop by **Vinayak Gavariya** ([@vinayakgavariya](https://github.com/vinayakgavariya)).
+
+No frameworks, no `pip install`, no magic. Just Python's standard library and
+starter files with `# TODO`s that you fill in yourself. By the end you'll
+understand what LangChain, vector databases, MCP SDKs and agent frameworks are
+actually doing under the hood.
+
+---
+
+## 🗺️ The three parts
+
+| | Project | You'll build | Time |
+|---|---|---|---|
+| **1** | [🔎 **RAG from Scratch**](01-rag-from-scratch) | A chatbot that answers questions about private documents: chunking, TF-IDF embeddings, cosine similarity, a vector store, prompt augmentation, an LLM call over raw HTTP, and (optionally) PDF support. | ~35 min |
+| **2** | [🔌 **MCP from Scratch**](02-mcp-from-scratch) | A Model Context Protocol server speaking raw JSON-RPC over stdio, a client to talk to it, and a hookup to Claude / Cursor / VS Code. | ~35 min |
+| **3** | [🤖 **Your First Agent**](03-first-agent-from-scratch) | An agent that uses tools: chat memory, tool calling, the agent loop, tools discovered over **your MCP server**, and **your RAG** as a search tool. | ~35 min |
+
+The parts build on each other. Part 3 brings Part 1 and Part 2 together:
+
+```
+   Part 1: RAG ─────────┐
+   (knowledge)          ├──►  Part 3: Agent  (LLM + tools + loop)
+   Part 2: MCP ─────────┘
+   (tools)
+```
+
+## 🧑‍💻 How each part works
+
+1. Open the part's **README**: one concept per step, with diagrams.
+2. Open the **starter file** (`rag.py`, `server.py` / `client.py`, `agent.py`). It runs from the start; the important parts are `# TODO`.
+3. Fill in a step's TODOs, run `python3 <file> <step>`, and compare with the expected output in the guide.
+4. Stuck? Every step has a hidden **💡 Show solution**.
+5. Fell behind? Copy that step's file from `checkpoints/` over your starter file and carry on.
+
+## ✅ Prerequisites
+
+- **Python 3.8+** (check with `python3 --version`)
+- A code editor (VS Code, PyCharm, vim, anything)
+- A terminal
+- *Optional:* an LLM API key (e.g. [Sarvam AI](https://indus.sarvam.ai/key-management)) **or** [Ollama](https://ollama.com) running locally. Every part also has an **offline mode**, so a bad WiFi day won't stop you.
+- *Optional:* Claude Desktop, Claude Code, Cursor or VS Code for the last step of Part 2.
+
+That's it. **Nothing to `pip install`.** (The one exception is the optional
+PDF step at the end of Part 1, which uses `pip install pypdf`.)
+
+## 🚀 Get started
+
+```bash
+git clone https://github.com/vinayakgavariya/techfest-2026-iitb-workshop.git
+cd techfest-2026-iitb-workshop/01-rag-from-scratch
+python3 rag.py 1
+```
+
+Then follow **[Part 1: RAG from Scratch →](01-rag-from-scratch)**
+
+## 📁 Repository layout
+
+```
+techfest-2026-iitb-workshop/
+├── 01-rag-from-scratch/
+│   ├── README.md          ← the step-by-step guide
+│   ├── rag.py             ← ✏️ your starter file (fill in the TODOs)
+│   ├── data/              ← handbook of "Pixel Chai Labs" (fictional startup): 4 .txt + 1 .pdf
+│   └── checkpoints/       ← rag.py completed up to each step (step1 … step5, + step6 PDFs)
+├── 02-mcp-from-scratch/
+│   ├── README.md
+│   ├── server.py          ← ✏️ your MCP server
+│   ├── client.py          ← ✏️ your MCP client (step 5)
+│   └── checkpoints/       ← step1_ping … step4_tools_call (full server), step5_client
+├── 03-first-agent-from-scratch/
+│   ├── README.md
+│   ├── agent.py           ← ✏️ your agent
+│   └── checkpoints/       ← step1_chat … step5_rag_tool
+└── handouts/              ← all three guides as printable PDFs
+```
+
+> 🖨️ **Prefer paper or a tablet?** Grab the PDF versions of the guides from [`handouts/`](handouts).
+
+## ⏱️ Suggested agenda (~2 hours)
+
+| Time | Segment |
+|---|---|
+| 0:00 – 0:05 | Intro: why build from scratch? |
+| 0:05 – 0:40 | **Part 1: RAG** (ingest → embed → retrieve → augment → generate) |
+| 0:40 – 1:15 | **Part 2: MCP** (dispatch → handshake → tools → client → real AI app) |
+| 1:15 – 1:25 | Break ☕ |
+| 1:25 – 2:00 | **Part 3: Agent** (memory → tools → agent loop → MCP tools → RAG tool) |
+
+Short on time? Each part also works on its own. Part 3 only needs the
+checkpoint files from Parts 1 and 2, which are already in the repo.
+
+## 🙋 About the instructor
+
+**Vinayak Gavariya**: [GitHub @vinayakgavariya](https://github.com/vinayakgavariya)
+
+If this helped you, ⭐ star the repo and share what you built!
+
+## 📄 License
+
+[MIT](LICENSE) © 2026 Vinayak Gavariya. Use it, fork it, teach with it.
