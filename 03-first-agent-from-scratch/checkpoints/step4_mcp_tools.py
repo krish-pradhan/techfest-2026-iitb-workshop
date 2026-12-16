@@ -78,7 +78,7 @@ def chat(messages, user_text):
 def calculate(expression):
     """Evaluate a maths expression like (12 * 7) + 5."""
     if not re.fullmatch(r"[\d\s.+\-*/()%]+", expression) or "**" in expression:
-        raise ValueError("only numbers and + - * / % ( ) are allowed")
+        raise ValueError("only numbers and + - * / % ( ) are allowed, and no ** (powers can be huge)")
     return eval(expression, {"__builtins__": {}})  # safe: only maths characters get here
 
 

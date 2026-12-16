@@ -142,7 +142,7 @@ Tools the LLM can see: ['calculate', 'get_time', 'roll_dice']
 calculate  -> 89
 get_time   -> Wednesday, 16 December 2026, 10:30 AM
 roll_dice  -> 17
-calculate  -> Error: only numbers and + - * / % ( ) are allowed
+calculate  -> Error: only numbers and + - * / % ( ) are allowed, and no ** (powers can be huge)
 fly        -> Error: unknown tool 'fly'
 ```
 
